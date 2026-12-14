@@ -1,5 +1,5 @@
 ﻿using System;
-
+using System.Collections.Generic;
 namespace Lab6
 {
     public class Green
@@ -15,6 +15,48 @@ namespace Lab6
             
             // code here
 
+if (string.IsNullOrEmpty(text))
+    return null;
+
+string alphabet = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ";
+
+int[] counts = new int[alphabet.Length];
+int total = 0;
+
+foreach (char c in text)
+{
+    if (char.IsLetter(c))
+        total++;
+
+    char letter = char.ToUpperInvariant(c);
+    int index = alphabet.IndexOf(letter);
+
+    if (index >= 0)
+        counts[index]++;
+}
+
+if (total == 0)
+    return null;
+
+List<(char, double)> result =
+    new List<(char, double)>();
+
+for (int i = 0; i < alphabet.Length; i++)
+{
+    if (counts[i] > 0)
+    {
+        result.Add((
+            alphabet[i],
+            (double)counts[i] / total
+        ));
+    }
+}
+
+if (result.Count == 0)
+    return null;
+
+answer = result.ToArray();
+
             
             // end
 
@@ -27,6 +69,44 @@ namespace Lab6
             // code here
 
             
+if (string.IsNullOrEmpty(text))
+    return null;
+
+string[] words = GetWords(text);
+
+if (words == null || words.Length == 0)
+    return null;
+
+Dictionary<char, int> counts =
+    new Dictionary<char, int>();
+
+foreach (string word in words)
+{
+    char letter = char.ToLowerInvariant(word[0]);
+
+    if (counts.ContainsKey(letter))
+        counts[letter]++;
+    else
+        counts[letter] = 1;
+}
+
+List<char> result = new List<char>(counts.Keys);
+
+result.Sort((a, b) =>
+{
+    int comparison = counts[b].CompareTo(counts[a]);
+
+    if (comparison != 0)
+        return comparison;
+
+    return CompareStrings(a.ToString(), b.ToString());
+});
+
+if (result.Count == 0)
+    return null;
+
+answer = result.ToArray();
+
             // end
 
             return answer;
@@ -37,7 +117,27 @@ namespace Lab6
             
             // code here
 
-            
+            if (string.IsNullOrEmpty(text) || string.IsNullOrEmpty(sequence))
+    return null;
+
+string[] words = GetWords(text);
+
+if (words == null || words.Length == 0)
+    return null;
+
+List<string> result = new List<string>();
+
+foreach (string word in words)
+{
+    // Contains is case-sensitive, as the task requires
+    if (word.Contains(sequence) && !result.Contains(word))
+        result.Add(word);   // skip duplicates, keep order of first appearance
+}
+
+if (result.Count == 0)
+    return null;
+
+answer = result.ToArray();
             // end
 
             return answer;
@@ -47,7 +147,40 @@ namespace Lab6
             string[] answer = null;
             
             // code here
+        // Empty input: return the default value (null)
+if (string.IsNullOrWhiteSpace(surnames))
+    return null;
 
+// Split by commas and remove spaces around each surname
+string[] names = surnames.Split(',');
+List<string> result = new List<string>();
+
+foreach (string name in names)
+{
+    string surname = name.Trim();
+
+    if (surname.Length == 0)   // an empty surname is invalid input
+        return null;
+
+    result.Add(surname);
+}
+
+// Bubble sort: compare neighbours and swap if they are in the wrong order
+for (int i = 0; i < result.Count - 1; i++)
+{
+    for (int j = 0; j < result.Count - i - 1; j++)
+    {
+        // "> 0" keeps equal surnames in their original order (stable sort)
+        if (CompareStrings(result[j], result[j + 1]) > 0)
+        {
+            string temp = result[j];
+            result[j] = result[j + 1];
+            result[j + 1] = temp;
+        }
+    }
+}
+
+answer = result.ToArray();
             
             // end
 
