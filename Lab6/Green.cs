@@ -192,7 +192,54 @@ answer = result.ToArray();
             sentences = null;
 
             // code here
+// No messages: return the default values
+if (symbols == null || symbols.Length == 0)
+    return answer;
 
+sentences = new string[symbols.Length][];
+int max = 0;     // largest number of sentences in one message
+int total = 0;   // number of sentences in all messages
+
+for (int i = 0; i < symbols.Length; i++)
+{
+    List<string> list = new List<string>();
+    string current = "";
+
+    if (symbols[i] != null)
+    {
+        for (int j = 0; j < symbols[i].Length; j++)
+        {
+            char c = symbols[i][j];
+            current += c;
+
+            bool isEnd = c == '.' || c == '!' || c == '?';
+
+            // "?!" or "..." count as one sentence ending
+            bool nextIsEnd = false;
+            if (j + 1 < symbols[i].Length)
+            {
+                char n = symbols[i][j + 1];
+                nextIsEnd = n == '.' || n == '!' || n == '?';
+            }
+
+            if (isEnd && !nextIsEnd)
+            {
+                string sentence = current.Trim();   // remove extra spaces
+                if (sentence.Length > 0)
+                    list.Add(sentence);
+                current = "";
+            }
+        }
+    }
+    // anything left in "current" has no ending mark, so it is ignored
+
+    sentences[i] = list.ToArray();
+    total += list.Count;
+    if (list.Count > max)
+        max = list.Count;
+}
+
+answer = (max, (double)total / symbols.Length);
 
             // end
             
