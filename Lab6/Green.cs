@@ -5,8 +5,7 @@ namespace Lab6
     public class Green
     {
         #region  place for your methods (2+)
-
-
+ 
         #endregion
         
         public (char, double)[] Task1(string text)
