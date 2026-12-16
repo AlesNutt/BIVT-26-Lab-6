@@ -260,7 +260,6 @@ namespace Lab6
 
             return answer;
         }
-
         public (int, double) Task5(char[][] symbols, out string[][] sentences)
         {
             (int, double) answer = (0, 0d);
@@ -268,13 +267,12 @@ namespace Lab6
 
             // code here
 
-            // No messages: return the default values
             if (symbols == null || symbols.Length == 0)
                 return answer;
 
             sentences = new string[symbols.Length][];
-            int max = 0;     // largest number of sentences in one message
-            int total = 0;   // number of sentences in all messages
+            int max = 0;
+            int total = 0;
 
             for (int i = 0; i < symbols.Length; i++)
             {
@@ -290,6 +288,13 @@ namespace Lab6
 
                         bool isEnd = c == '.' || c == '!' || c == '?';
 
+                        // Ignore decimal points like "1.6"
+                        if (c == '.' && j > 0 && j + 1 < symbols[i].Length &&
+                            char.IsDigit(symbols[i][j - 1]) && char.IsDigit(symbols[i][j + 1]))
+                        {
+                            isEnd = false;
+                        }
+
                         // "?!" or "..." count as one sentence ending
                         bool nextIsEnd = false;
                         if (j + 1 < symbols[i].Length)
@@ -300,14 +305,20 @@ namespace Lab6
 
                         if (isEnd && !nextIsEnd)
                         {
-                            string sentence = current.Trim();   // remove extra spaces
+                            // Attach closing quote if it immediately follows '.', '!', '?'
+                            if (j + 1 < symbols[i].Length && (symbols[i][j + 1] == '"' || symbols[i][j + 1] == '»'))
+                            {
+                                j++;
+                                current += symbols[i][j];
+                            }
+
+                            string sentence = current.Trim();
                             if (sentence.Length > 0)
                                 list.Add(sentence);
                             current = "";
                         }
                     }
                 }
-                // anything left in "current" has no ending mark, so it is ignored
 
                 sentences[i] = list.ToArray();
                 total += list.Count;
@@ -323,3 +334,5 @@ namespace Lab6
         }
     }
 }
+
+      
