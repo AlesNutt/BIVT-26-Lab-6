@@ -6,7 +6,8 @@ namespace Lab6
     {
         #region  place for your methods (2+)
 
-        // Splits text into words: a word consists only of letters, hyphens and apostrophes
+        // Splits text into words. A word consists only of letters, hyphens and apostrophes.
+        // A token that contains digits (for example "1600s", "16th", "-123") is not a word.
         private static string[] GetWords(string text)
         {
             if (string.IsNullOrEmpty(text))
@@ -14,27 +15,34 @@ namespace Lab6
 
             List<string> words = new List<string>();
             int start = -1;
-            bool hasLetter = false;
 
             for (int i = 0; i <= text.Length; i++)
             {
-                bool inWord = i < text.Length &&
-                              (char.IsLetter(text[i]) || text[i] == '-' || text[i] == '\'');
+                bool inToken = i < text.Length &&
+                               (char.IsLetterOrDigit(text[i]) || text[i] == '-' || text[i] == '\'');
 
-                if (inWord)
+                if (inToken)
                 {
                     if (start == -1)
-                    {
                         start = i;
-                        hasLetter = false;
-                    }
-                    if (char.IsLetter(text[i]))
-                        hasLetter = true;
                 }
                 else if (start != -1)
                 {
-                    if (hasLetter)
-                        words.Add(text.Substring(start, i - start));
+                    string token = text.Substring(start, i - start);
+                    bool onlyWordChars = true;
+                    bool hasLetter = false;
+
+                    foreach (char c in token)
+                    {
+                        if (char.IsLetter(c))
+                            hasLetter = true;
+                        else if (c != '-' && c != '\'')
+                            onlyWordChars = false;
+                    }
+
+                    if (onlyWordChars && hasLetter)
+                        words.Add(token);
+
                     start = -1;
                 }
             }
@@ -115,9 +123,7 @@ namespace Lab6
                 }
             }
 
-            if (result.Count == 0)
-                return null;
-
+            // text has letters but none of them are Russian: empty array, not null
             answer = result.ToArray();
 
             // end
