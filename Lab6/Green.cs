@@ -200,9 +200,7 @@ namespace Lab6
                     result.Add(word);   // skip duplicates, keep order of first appearance
             }
 
-            if (result.Count == 0)
-                return null;
-
+            // no word contains the sequence: empty array, not null
             answer = result.ToArray();
 
             // end
