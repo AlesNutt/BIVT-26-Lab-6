@@ -1,17 +1,18 @@
 using System;
 using System.Collections.Generic;
+
 namespace Lab6
 {
     public class Green
     {
-        #region  place for your methods (2+)
+        #region place for your methods (2+)
 
         // Splits text into words. A word consists only of letters, hyphens and apostrophes.
         // A token that contains digits (for example "1600s", "16th", "-123") is not a word.
-        private static string[] GetWords(string text)
+        public string[] GetWords(string text)
         {
-            if (string.IsNullOrEmpty(text))
-                return new string[0];
+            if (text == null)
+                return null;
 
             List<string> words = new List<string>();
             int start = -1;
@@ -61,10 +62,11 @@ namespace Lab6
 
         // Own comparison of two strings without library compare/sort methods.
         // Returns -1, 0 or 1. If one string is a prefix of the other, the shorter goes first.
-        private static int CompareStrings(string str1, string str2)
+        public int CompareStrings(string str1, string str2)
         {
-            if (str1 == null || str2 == null)
-                return 0;
+            if (str1 == null && str2 == null) return 0;
+            if (str1 == null) return -1;
+            if (str2 == null) return 1;
 
             int length = str1.Length < str2.Length ? str1.Length : str2.Length;
 
@@ -90,7 +92,7 @@ namespace Lab6
 
             // code here
 
-            if (string.IsNullOrEmpty(text))
+            if (text == null)
                 return null;
 
             string alphabet = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя";
@@ -111,7 +113,7 @@ namespace Lab6
             }
 
             if (total == 0)
-                return null;
+                return new (char, double)[0];
 
             List<(char, double)> result = new List<(char, double)>();
 
@@ -123,26 +125,29 @@ namespace Lab6
                 }
             }
 
-            // text has letters but none of them are Russian: empty array, not null
             answer = result.ToArray();
 
             // end
 
             return answer;
         }
+
         public char[] Task2(string text)
         {
             char[] answer = null;
 
             // code here
 
-            if (string.IsNullOrEmpty(text))
+            if (text == null)
                 return null;
 
             string[] words = GetWords(text);
 
-            if (words == null || words.Length == 0)
+            if (words == null)
                 return null;
+
+            if (words.Length == 0)
+                return new char[0];
 
             Dictionary<char, int> counts = new Dictionary<char, int>();
 
@@ -168,27 +173,28 @@ namespace Lab6
                 return CompareStrings(a.ToString(), b.ToString());
             });
 
-            if (result.Count == 0)
-                return null;
-
             answer = result.ToArray();
 
             // end
 
             return answer;
         }
+
         public string[] Task3(string text, string sequence)
         {
             string[] answer = null;
 
             // code here
 
-            if (string.IsNullOrEmpty(text) || string.IsNullOrEmpty(sequence))
+            if (text == null || sequence == null)
                 return null;
+
+            if (sequence.Length == 0)
+                return new string[0];
 
             string[] words = GetWords(text);
 
-            if (words == null || words.Length == 0)
+            if (words == null)
                 return null;
 
             List<string> result = new List<string>();
@@ -200,22 +206,24 @@ namespace Lab6
                     result.Add(word);   // skip duplicates, keep order of first appearance
             }
 
-            // no word contains the sequence: empty array, not null
             answer = result.ToArray();
 
             // end
 
             return answer;
         }
+
         public string[] Task4(string surnames)
         {
             string[] answer = null;
 
             // code here
 
-            // Empty input: return the default value (null)
-            if (string.IsNullOrWhiteSpace(surnames))
+            if (surnames == null)
                 return null;
+
+            if (string.IsNullOrWhiteSpace(surnames))
+                return new string[0];
 
             // Split by commas and remove spaces around each surname
             string[] names = surnames.Split(',');
@@ -252,6 +260,7 @@ namespace Lab6
 
             return answer;
         }
+
         public (int, double) Task5(char[][] symbols, out string[][] sentences)
         {
             (int, double) answer = (0, 0d);
