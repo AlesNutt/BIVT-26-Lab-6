@@ -260,7 +260,7 @@ namespace Lab6
 
             return answer;
         }
-        public (int, double) Task5(char[][] symbols, out string[][] sentences)
+               public (int, double) Task5(char[][] symbols, out string[][] sentences)
         {
             (int, double) answer = (0, 0d);
             sentences = null;
@@ -284,15 +284,19 @@ namespace Lab6
                     for (int j = 0; j < symbols[i].Length; j++)
                     {
                         char c = symbols[i][j];
-                        current += c;
 
                         bool isEnd = c == '.' || c == '!' || c == '?';
 
-                        // Ignore decimal points like "1.6"
+                        // Replace decimal point between digits (e.g., "1.6" -> "1,6") and don't split the sentence
                         if (c == '.' && j > 0 && j + 1 < symbols[i].Length &&
                             char.IsDigit(symbols[i][j - 1]) && char.IsDigit(symbols[i][j + 1]))
                         {
                             isEnd = false;
+                            current += ',';
+                        }
+                        else
+                        {
+                            current += c;
                         }
 
                         // "?!" or "..." count as one sentence ending
@@ -335,4 +339,3 @@ namespace Lab6
     }
 }
 
-      
