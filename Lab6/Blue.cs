@@ -4,7 +4,7 @@ namespace Lab6
 {
     public class Blue
     {
-        #region  place for your methods (3+)
+        #region  place for your methods (3+) 
 
 
         #endregion
