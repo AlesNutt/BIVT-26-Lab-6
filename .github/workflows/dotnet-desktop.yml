@@ -16,7 +16,6 @@ permissions:
 jobs:
   check-target:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
     outputs:
       pr_valid: ${{ steps.check.outputs.pr_valid }}
     steps:
@@ -38,7 +37,6 @@ jobs:
   tests:
     name: Run test
     runs-on: windows-latest
-    timeout-minutes: 5
     needs: check-target
     if: |
       (github.event_name == 'pull_request_target' && needs.check-target.outputs.pr_valid == 'true') ||
